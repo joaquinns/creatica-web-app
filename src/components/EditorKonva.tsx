@@ -2,8 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { Image as KonvaImage, Layer, Stage, Transformer } from "react-konva";
 import useImage from "use-image";
 
-// Tamaño del área de estampado (el recuadro sobre el pecho de la franela)
-const BOUNDS = { width: 220, height: 260 };
+// Tamaño del área donde se puede mover el diseño (el pecho y torso de la franela)
+const BOUNDS = {
+  x: 75,
+  y: 75,
+  width: 250,
+  height: 270,
+};
+
+const CANVAS_SIZE = { width: 400, height: 400 };
 
 const ElementoImagen = ({
   shapeProps,
@@ -31,7 +38,7 @@ const ElementoImagen = ({
         ref={shapeRef}
         {...shapeProps}
         draggable
-        // Restricción estricta para que NO salga del recuadro del pecho
+        // Restricción estricta para que el diseño no se salga de la franela
         dragBoundFunc={(pos) => {
           const node = shapeRef.current;
           const scaleX = node ? node.scaleX() : 1;
@@ -40,8 +47,11 @@ const ElementoImagen = ({
           const h = (shapeProps.height || 100) * scaleY;
 
           return {
-            x: Math.max(0, Math.min(pos.x, BOUNDS.width - w)),
-            y: Math.max(0, Math.min(pos.y, BOUNDS.height - h)),
+            x: Math.max(BOUNDS.x, Math.min(pos.x, BOUNDS.x + BOUNDS.width - w)),
+            y: Math.max(
+              BOUNDS.y,
+              Math.min(pos.y, BOUNDS.y + BOUNDS.height - h),
+            ),
           };
         }}
         onDragEnd={(e) => {
@@ -86,10 +96,6 @@ export default function EditorFranelaPro() {
   const [historial, setHistorial] = useState<any[][]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  // Puedes cambiar esta URL por la imagen real de tu mockup de franela (preferiblemente PNG transparente o una foto limpia)
-  const MOCKUP_URL =
-    "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1000&auto=format&fit=crop";
-
   const guardarHistorial = (nuevos: any[]) => {
     setHistorial((prev) => [...prev, elementos]);
     setElementos(nuevos);
@@ -102,8 +108,8 @@ export default function EditorFranelaPro() {
       const nueva = {
         id: `img-${Date.now()}`,
         src: url,
-        x: 60,
-        y: 70,
+        x: 150,
+        y: 150,
         width: 100,
         height: 100,
       };
@@ -119,22 +125,22 @@ export default function EditorFranelaPro() {
 
   return (
     <div className="flex flex-col lg:flex-row items-center justify-center gap-8 p-4 max-w-4xl mx-auto">
-      {/* MOCKUP DE LA FRANELA */}
-      <div className="relative w-full max-w-sm aspect-square bg-transparent rounded-3xl shadow-2xl flex items-center justify-center p-6 overflow-hidden">
-        {/* IMAGEN DE FONDO (MOCKUP DE LA FRANELA) */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+      {/* CONTENEDOR PRINCIPAL */}
+      <div className="relative w-80 h-80 sm:w-96 sm:h-96 bg-white rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden border border-slate-200">
+        {/* 1. CAPA INFERIOR: La imagen de la franela original de fondo */}
+        <div className="absolute inset-0 z-10 flex items-center justify-center p-2 pointer-events-none">
           <img
             src="/mockup2d.png"
             alt="Mockup Franela"
-            className="w-full h-full object-cover filter brightness-90"
+            className="w-full h-full object-contain"
           />
         </div>
 
-        {/* CAPA SUPERIOR: El recuadro exacto donde se ubica el área de estampado sobre el pecho */}
-        <div className="relative z-10 border-2 border-dashed border-blue-400/80 bg-white/10 backdrop-blur-[1px] rounded-lg overflow-hidden shadow-inner">
+        {/* 2. CAPA SUPERIOR: El Stage de Konva transparente con las imágenes al frente */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center bg-transparent">
           <Stage
-            width={BOUNDS.width}
-            height={BOUNDS.height}
+            width={CANVAS_SIZE.width}
+            height={CANVAS_SIZE.height}
             onMouseDown={(e) => {
               if (e.target === e.target.getStage()) setSelectedId(null);
             }}
