@@ -1,16 +1,20 @@
 ---
+import EditorKonva from "../components/EditorKonva";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Diseña tu Franela | Personalizador">
+  <section class="py-12 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+        Crea tu prenda a medida
+      </h1>
+      <p class="text-slate-600">
+        Personaliza el color, texto y logo en tiempo real.
+      </p>
+    </div>
+
+    <!-- Componente React cargado en el cliente -->
+    <EditorKonva client:load />
+  </section>
+</Layout>
