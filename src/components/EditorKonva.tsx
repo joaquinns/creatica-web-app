@@ -2,14 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Image as KonvaImage, Layer, Stage, Transformer } from "react-konva";
 import useImage from "use-image";
 
-// Tamaño del área donde se puede mover el diseño (el pecho y torso de la franela)
-const BOUNDS = {
-  x: 75,
-  y: 75,
-  width: 250,
-  height: 270,
-};
-
 const CANVAS_SIZE = { width: 400, height: 400 };
 
 const ElementoImagen = ({
@@ -38,22 +30,6 @@ const ElementoImagen = ({
         ref={shapeRef}
         {...shapeProps}
         draggable
-        // Restricción estricta para que el diseño no se salga de la franela
-        dragBoundFunc={(pos) => {
-          const node = shapeRef.current;
-          const scaleX = node ? node.scaleX() : 1;
-          const scaleY = node ? node.scaleY() : 1;
-          const w = (shapeProps.width || 100) * scaleX;
-          const h = (shapeProps.height || 100) * scaleY;
-
-          return {
-            x: Math.max(BOUNDS.x, Math.min(pos.x, BOUNDS.x + BOUNDS.width - w)),
-            y: Math.max(
-              BOUNDS.y,
-              Math.min(pos.y, BOUNDS.y + BOUNDS.height - h),
-            ),
-          };
-        }}
         onDragEnd={(e) => {
           onChange({ ...shapeProps, x: e.target.x(), y: e.target.y() });
         }}
@@ -127,17 +103,20 @@ export default function EditorFranelaPro() {
     <div className="flex flex-col lg:flex-row items-center justify-center gap-8 p-4 max-w-4xl mx-auto">
       {/* CONTENEDOR PRINCIPAL */}
       <div className="relative w-80 h-80 sm:w-96 sm:h-96 bg-white rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden border border-slate-200">
-        {/* 1. CAPA INFERIOR: La imagen de la franela original de fondo */}
-        <div className="absolute inset-0 z-10 flex items-center justify-center p-2 pointer-events-none">
-          <img
-            src="/mockup2d.png"
-            alt="Mockup Franela"
-            className="w-full h-full object-contain"
-          />
-        </div>
-
-        {/* 2. CAPA SUPERIOR: El Stage de Konva transparente con las imágenes al frente */}
-        <div className="absolute inset-0 z-20 flex items-center justify-center bg-transparent">
+        {/* 1. EL STAGE DE KONVA CON MÁSCARA CSS EXACTA USANDO mockup2d.png */}
+        <div
+          className="absolute inset-0 z-20 flex items-center justify-center pointer-events-auto"
+          style={{
+            WebkitMaskImage: "url(/mockup2d.png)",
+            maskImage: "url(/mockup2d.png)",
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+          }}
+        >
           <Stage
             width={CANVAS_SIZE.width}
             height={CANVAS_SIZE.height}
@@ -165,6 +144,16 @@ export default function EditorFranelaPro() {
               ))}
             </Layer>
           </Stage>
+        </div>
+
+        {/* 2. CAPA INFERIOR: mockup2d.png de fondo para las sombras y texturas */}
+        <div className="absolute inset-0 z-10 flex items-center justify-center p-2 pointer-events-none">
+          <img
+            src="/mockup2d.png"
+            alt="Mockup Franela"
+            className="w-full h-full object-contain"
+            style={{ mixBlendMode: "multiply" }}
+          />
         </div>
       </div>
 
