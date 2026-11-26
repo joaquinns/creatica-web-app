@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EditorWorkspace from "../components/editor/EditorWorkspace";
+---
+
+<BaseLayout title="Editor | Creatica">
+  <div class="flex min-h-screen flex-col">
+    <header class="border-b border-line">
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5"
+      >
+        <div class="flex items-center gap-3.5">
+          <a
+            href="/"
+            aria-label="Volver al inicio"
+            class="inline-flex min-h-11 items-center"
+          >
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+              <rect width="28" height="28" rx="8" class="fill-accent"></rect>
+              <circle
+                cx="14"
+                cy="14"
+                r="5"
+                fill="none"
+                stroke-width="2.5"
+                class="stroke-ink"></circle>
+            </svg>
+          </a>
+          <span class="text-line-strong">/</span>
+          <span class="font-display text-[17px] font-medium">
+            Camisa - Franela
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            class="min-h-11 cursor-pointer rounded-full border border-line-strong px-5 text-[15px] font-semibold text-fg transition-colors hover:border-fg"
+          >
+            Guardar borrador
+          </button>
+          <button
+            type="button"
+            class="min-h-11 cursor-pointer rounded-full bg-accent px-5 text-[15px] font-semibold text-ink transition-shadow hover:shadow-glow"
+          >
+            Hacer Pedido
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Todo el editor es una sola isla de React: herramientas, lienzo (Konva) y panel -->
+    <EditorWorkspace client:only="react" />
+  </div>
+</BaseLayout>

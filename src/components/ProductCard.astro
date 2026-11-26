@@ -1,0 +1,36 @@
+---
+import ProductArt from "./ProductArt.astro";
+import type { Product } from "../data/products";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<article
+  class="flex min-w-0 flex-col gap-4 rounded-3xl border border-line bg-surface p-3 transition duration-200 hover:-translate-y-1 hover:border-accent"
+>
+  <div
+    class="flex aspect-square items-center justify-center rounded-2xl bg-surface-2"
+  >
+    <ProductArt kind={product.art} />
+  </div>
+
+  <div class="flex flex-col gap-1.5 px-2 pb-2">
+    <span class="text-xs tracking-[0.08em] text-muted uppercase"
+      >{product.category}</span
+    >
+    <h3 class="font-display text-[22px] font-medium">{product.name}</h3>
+    <div class="mt-1.5 flex items-center justify-between gap-3">
+      <span class="text-[15px] text-muted">Desde {product.price}</span>
+      <a
+        href={`/editor?producto=${product.slug}`}
+        class="inline-flex min-h-11 items-center text-[15px] font-semibold text-accent"
+      >
+        Personalizar
+      </a>
+    </div>
+  </div>
+</article>

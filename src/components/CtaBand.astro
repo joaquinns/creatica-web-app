@@ -1,0 +1,20 @@
+---
+import Button from "./Button.astro";
+import ArrowRight from "./ArrowRight.astro";
+---
+
+<section class="mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 md:py-24">
+  <div
+    class="flex flex-wrap items-center justify-between gap-8 rounded-[32px] border border-accent bg-surface px-6 py-10 shadow-glow-soft sm:px-12 sm:py-14"
+  >
+    <h2
+      class="max-w-[640px] font-display text-[clamp(30px,4vw,44px)] leading-[1.1] font-bold tracking-[-0.02em]"
+    >
+      ¿Tienes una idea? Hagámosla estampado.
+    </h2>
+    <Button href="/editor" size="lg">
+      <span>Empezar a diseñar</span>
+      <ArrowRight />
+    </Button>
+  </div>
+</section>

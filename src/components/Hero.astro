@@ -1,0 +1,81 @@
+---
+import Button from "./Button.astro";
+import ArrowRight from "./ArrowRight.astro";
+---
+
+<section
+  class="mx-auto flex w-full max-w-[1200px] flex-wrap items-center gap-12 px-4 pt-12 pb-16 sm:px-6 md:pt-[72px] md:pb-22"
+>
+  <div class="flex min-w-0 flex-[1_1_480px] flex-col items-start">
+    <div
+      class="inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-2 text-[13px] text-muted"
+    >
+      <span class="inline-block size-2 rounded-full bg-accent"></span>
+      <span>Estampados personalizados</span>
+    </div>
+
+    <h1
+      class="mt-6 mb-5 font-display text-[clamp(44px,7vw,76px)] leading-[1.02] font-bold tracking-[-0.03em]"
+    >
+      Estampa tu idea.<br />
+      <span class="text-accent">Llévala puesta.</span>
+    </h1>
+
+    <p class="mb-9 max-w-[520px] text-[19px] leading-relaxed text-muted">
+      Diseña en nuestro editor, elige la prenda y recibe tu estampado listo para
+      usar.
+    </p>
+
+    <div class="flex flex-wrap gap-3">
+      <Button href="/editor">
+        <span>Abrir el editor</span>
+        <ArrowRight />
+      </Button>
+      <Button href="/#productos" variant="outline">Ver productos</Button>
+    </div>
+  </div>
+
+  <div
+    class="flex aspect-square max-w-[560px] min-w-0 flex-[1_1_420px] items-center justify-center rounded-[32px] border border-line bg-surface bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] bg-[length:20px_20px] shadow-[0_0_80px_rgb(212_255_58/0.08)]"
+  >
+    <svg
+      viewBox="0 0 400 400"
+      class="h-auto w-[82%]"
+      role="img"
+      aria-label="Camiseta con estampado neón de ejemplo"
+    >
+      <path
+        d="M140 40 L80 70 L20 140 L70 180 L100 156 L100 360 L300 360 L300 156 L330 180 L380 140 L320 70 L260 40 Q200 80 140 40 Z"
+        stroke-width="3"
+        stroke-linejoin="round"
+        class="fill-garment stroke-line-strong"></path>
+      <g
+        stroke-width="6"
+        stroke-linecap="round"
+        class="stroke-accent drop-shadow-[0_0_8px_var(--color-accent)]"
+      >
+        <line x1="258" y1="205" x2="284" y2="205"></line>
+        <line x1="241" y1="246" x2="259.4" y2="264.4"></line>
+        <line x1="200" y1="263" x2="200" y2="289"></line>
+        <line x1="159" y1="246" x2="140.6" y2="264.4"></line>
+        <line x1="142" y1="205" x2="116" y2="205"></line>
+        <line x1="159" y1="164" x2="140.6" y2="145.6"></line>
+        <line x1="200" y1="147" x2="200" y2="121"></line>
+        <line x1="241" y1="164" x2="259.4" y2="145.6"></line>
+      </g>
+      <circle
+        cx="200"
+        cy="205"
+        r="40"
+        fill="none"
+        stroke-width="6"
+        class="stroke-accent-2 drop-shadow-[0_0_8px_var(--color-accent-2)]"
+      ></circle>
+      <circle
+        cx="200"
+        cy="205"
+        r="14"
+        class="fill-accent drop-shadow-[0_0_8px_var(--color-accent)]"></circle>
+    </svg>
+  </div>
+</section>

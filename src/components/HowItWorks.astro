@@ -1,0 +1,48 @@
+---
+const steps = [
+  {
+    n: "01",
+    title: "Elige tu prenda",
+    text: "Camisetas, hoodies, tazas y más. Escoge color y talla.",
+    color: "text-accent",
+  },
+  {
+    n: "02",
+    title: "Diseña en el editor",
+    text: "Sube tu arte, agrega texto y formas, y mira el resultado al instante.",
+    color: "text-accent-2",
+  },
+  {
+    n: "03",
+    title: "Lo imprimimos",
+    text: "Producimos tu pedido y te lo enviamos. Entrega estimada: [TIEMPO DE ENTREGA].",
+    color: "text-accent",
+  },
+];
+---
+
+<section id="como-funciona" class="scroll-mt-20 border-t border-line bg-ink-alt">
+  <div
+    class="mx-auto flex max-w-[1200px] flex-col gap-10 px-4 py-16 sm:px-6 md:py-24"
+  >
+    <h2
+      class="font-display text-[clamp(32px,4vw,48px)] font-bold tracking-[-0.02em]"
+    >
+      Así de simple
+    </h2>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+      {
+        steps.map((step) => (
+          <div class="flex flex-col gap-3.5 rounded-3xl border border-line bg-surface p-8">
+            <span class:list={["font-display text-[15px] font-bold", step.color]}>
+              {step.n}
+            </span>
+            <h3 class="font-display text-2xl font-medium">{step.title}</h3>
+            <p class="text-base leading-relaxed text-muted">{step.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

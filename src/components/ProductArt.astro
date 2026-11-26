@@ -1,0 +1,110 @@
+---
+import type { ArtKind } from "../data/products";
+
+interface Props {
+  kind: ArtKind;
+}
+
+const { kind } = Astro.props;
+---
+
+<svg viewBox="0 0 400 400" class="h-auto w-4/5" aria-hidden="true">
+  {
+    kind === "tee" && (
+      <>
+        <path
+          d="M140 40 L80 70 L20 140 L70 180 L100 156 L100 360 L300 360 L300 156 L330 180 L380 140 L320 70 L260 40 Q200 80 140 40 Z"
+          stroke-width="3"
+          stroke-linejoin="round"
+          class="fill-garment stroke-line-strong"
+        />
+        <circle
+          cx="200"
+          cy="215"
+          r="44"
+          fill="none"
+          stroke-width="6"
+          class="stroke-accent"
+        />
+        <circle cx="200" cy="215" r="16" class="fill-accent-2" />
+      </>
+    )
+  }
+  {
+    kind === "hoodie" && (
+      <>
+        <path
+          d="M140 52 Q200 -8 260 52 Q200 108 140 52 Z"
+          stroke-width="3"
+          stroke-linejoin="round"
+          class="fill-surface stroke-line-strong"
+        />
+        <path
+          d="M140 52 L80 78 L20 148 L70 188 L100 164 L100 360 L300 360 L300 164 L330 188 L380 148 L320 78 L260 52 Q200 100 140 52 Z"
+          stroke-width="3"
+          stroke-linejoin="round"
+          class="fill-garment stroke-line-strong"
+        />
+        <rect x="150" y="150" width="100" height="14" rx="7" class="fill-accent-2" />
+        <rect x="150" y="178" width="70" height="14" rx="7" class="fill-accent" />
+        <rect x="150" y="206" width="100" height="14" rx="7" class="fill-accent-2" />
+      </>
+    )
+  }
+  {
+    kind === "mug" && (
+      <>
+        <path
+          d="M262 160 h28 a38 38 0 0 1 0 76 h-28"
+          fill="none"
+          stroke-width="16"
+          stroke-linecap="round"
+          class="stroke-line-strong"
+        />
+        <rect
+          x="110"
+          y="110"
+          width="160"
+          height="190"
+          rx="18"
+          stroke-width="3"
+          class="fill-garment stroke-line-strong"
+        />
+        <polyline
+          points="135,215 160,170 185,215 210,170 235,215"
+          fill="none"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="stroke-accent"
+        />
+        <circle cx="190" cy="250" r="10" class="fill-accent-2" />
+      </>
+    )
+  }
+  {
+    kind === "tote" && (
+      <>
+        <path
+          d="M150 140 v-34 a50 50 0 0 1 100 0 v34"
+          fill="none"
+          stroke-width="12"
+          stroke-linecap="round"
+          class="stroke-line-strong"
+        />
+        <rect
+          x="105"
+          y="140"
+          width="190"
+          height="220"
+          rx="10"
+          stroke-width="3"
+          class="fill-garment stroke-line-strong"
+        />
+        <circle cx="200" cy="250" r="56" fill="none" stroke-width="6" class="stroke-accent-2" />
+        <circle cx="200" cy="250" r="32" fill="none" stroke-width="6" class="stroke-accent" />
+        <circle cx="200" cy="250" r="9" class="fill-accent" />
+      </>
+    )
+  }
+</svg>

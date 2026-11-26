@@ -1,20 +1,22 @@
 ---
-import EditorKonva from "../components/EditorKonva";
-import Layout from "../layouts/Layout.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import CategoryStrip from "../components/CategoryStrip.astro";
+import ProductGrid from "../components/ProductGrid.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Footer from "../components/Footer.astro";
 ---
 
-<Layout title="Diseña tu Franela | Personalizador">
-  <section class="py-12 px-4 max-w-6xl mx-auto">
-    <div class="text-center mb-8">
-      <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-        Crea tu prenda a medida
-      </h1>
-      <p class="text-slate-600">
-        Personaliza el color, texto y logo en tiempo real.
-      </p>
-    </div>
-
-    <!-- Componente React cargado en el cliente -->
-    <EditorKonva client:load />
-  </section>
-</Layout>
+<BaseLayout title="Creatica | Estampados personalizados">
+  <Header />
+  <main>
+    <Hero />
+    <CategoryStrip />
+    <ProductGrid />
+    <HowItWorks />
+    <CtaBand />
+  </main>
+  <Footer />
+</BaseLayout>

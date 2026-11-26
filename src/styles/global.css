@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+/*
+  Tokens del diseño oscuro. Para cambiar el look basta con editar este bloque.
+  Ejemplo: si quieres el rosa como acento principal, cambia --color-accent a #FF4FD8
+  y --color-accent-2 al color que prefieras.
+*/
+@theme {
+  --color-ink: #0b0b10;
+  --color-ink-alt: #0e0e14;
+  --color-surface: #14141c;
+  --color-surface-2: #101017;
+  --color-garment: #1b1b26;
+  --color-line: #262633;
+  --color-line-strong: #33334a;
+  --color-fg: #f4f4f8;
+  --color-muted: #a0a0b4;
+  --color-accent: #d4ff3a;
+  --color-accent-2: #ff4fd8;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-glow: 0 0 28px rgb(212 255 58 / 0.45);
+  --shadow-glow-soft: 0 0 60px rgb(212 255 58 / 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+}

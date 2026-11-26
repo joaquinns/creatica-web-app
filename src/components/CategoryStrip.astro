@@ -1,0 +1,24 @@
+---
+const categories = [
+  { label: "Camisetas", color: "bg-accent" },
+  { label: "Hoodies", color: "bg-accent-2" },
+  { label: "Tazas", color: "bg-accent" },
+  { label: "Gorras", color: "bg-accent-2" },
+  { label: "Tote bags", color: "bg-accent" },
+];
+---
+
+<section class="border-y border-line bg-ink-alt">
+  <div
+    class="mx-auto flex max-w-[1200px] flex-wrap justify-center gap-x-11 gap-y-4 px-6 py-7 font-display text-[22px] font-medium text-muted"
+  >
+    {
+      categories.map((c) => (
+        <span class="inline-flex items-center gap-3">
+          <span class={["inline-block size-2", c.color]} />
+          {c.label}
+        </span>
+      ))
+    }
+  </div>
+</section>

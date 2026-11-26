@@ -1,0 +1,151 @@
+---
+import Logo from "./Logo.astro";
+import Button from "./Button.astro";
+
+const links = [
+  { href: "/#productos", label: "Productos" },
+  { href: "/#como-funciona", label: "Cómo funciona" },
+  { href: "/#contacto", label: "Contacto" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur">
+  <div
+    class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-3 sm:px-6 sm:py-4"
+  >
+    <Logo />
+
+    <!-- Navegación de escritorio -->
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Principal">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="text-[15px] text-muted transition-colors hover:text-fg"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button
+        type="button"
+        aria-label="Carrito"
+        class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-line-strong"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6h15l-1.5 9h-12z"></path>
+          <path d="M6 6 5 3H2"></path>
+          <circle cx="9" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+        </svg>
+      </button>
+
+      <div class="hidden md:block">
+        <Button href="/editor" size="sm">Abrir editor</Button>
+      </div>
+
+      <!-- Botón hamburguesa (solo móvil) -->
+      <button
+        type="button"
+        id="menu-toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-line-strong md:hidden"
+      >
+        <svg
+          id="icon-open"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg
+          id="icon-close"
+          class="hidden"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div id="mobile-menu" class="hidden border-t border-line md:hidden">
+    <nav
+      class="mx-auto flex max-w-[1200px] flex-col gap-1 px-4 py-4 sm:px-6"
+      aria-label="Móvil"
+    >
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="flex min-h-12 items-center rounded-xl px-3 text-lg text-fg transition-colors hover:bg-surface"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <div class="mt-3">
+        <Button href="/editor" class="w-full justify-center">Abrir editor</Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
+
+  function setOpen(open: boolean) {
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    menu?.classList.toggle("hidden", !open);
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+  }
+
+  toggle?.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  // Cierra al elegir un enlace, con Escape, o al pasar a escritorio.
+  menu?.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => setOpen(false));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>
