@@ -17,7 +17,7 @@ export default function EditorWorkspace() {
   return (
     <div className="flex flex-1 flex-wrap items-stretch">
       <div className="flex min-w-0 flex-[999_1_560px] flex-col items-center gap-4 p-4 sm:p-6">
-        <div className="aspect-square w-full max-w-[720px] overflow-hidden rounded-3xl border border-line bg-surface-2 bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] bg-[length:20px_20px]">
+        <div className="w-full max-w-[720px] lg:aspect-square overflow-hidden rounded-3xl border border-line bg-surface-2 bg-[radial-gradient(var(--color-line)_1px,transparent_1px)] bg-[length:20px_20px]">
           <KonvaEditor />
         </div>
       </div>
