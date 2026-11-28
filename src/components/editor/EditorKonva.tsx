@@ -71,6 +71,25 @@ export default function EditorFranelaPro() {
   const [elementos, setElementos] = useState<any[]>([]);
   const [historial, setHistorial] = useState<any[][]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [stageSize, setStageSize] = useState(CANVAS_SIZE.width);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const width = el.clientWidth;
+      if (width > 0) setStageSize(width);
+    };
+
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const scale = stageSize / CANVAS_SIZE.width;
 
   const guardarHistorial = (nuevos: any[]) => {
     setHistorial((prev) => [...prev, elementos]);
@@ -102,7 +121,10 @@ export default function EditorFranelaPro() {
   return (
     <div className="flex flex-col lg:flex-row items-center justify-center gap-8 p-4 max-w-4xl mx-auto h-full">
       {/* CONTENEDOR PRINCIPAL */}
-      <div className="relative w-80 h-80 sm:w-96 sm:h-96 bg-transparent rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden">
+      <div
+        ref={containerRef}
+        className="relative w-full max-w-96 aspect-square sm:w-96 sm:h-96 shrink-0 bg-transparent rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden"
+      >
         {/* 1. EL STAGE DE KONVA CON MÁSCARA CSS EXACTA USANDO mockup2d.png */}
         <div
           className="absolute inset-0 z-20 flex items-center justify-center pointer-events-auto"
@@ -118,8 +140,10 @@ export default function EditorFranelaPro() {
           }}
         >
           <Stage
-            width={CANVAS_SIZE.width}
-            height={CANVAS_SIZE.height}
+            width={stageSize}
+            height={stageSize}
+            scaleX={scale}
+            scaleY={scale}
             onMouseDown={(e) => {
               if (e.target === e.target.getStage()) setSelectedId(null);
             }}
